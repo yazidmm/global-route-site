@@ -55,10 +55,17 @@ export async function onRequestPost({ request, env }) {
 
     const data = JSON.parse(rawBody);
 
-    // Basic spam protection
-    if (clean(data.website, 200)) {
-      return jsonResponse({ success: true });
-    }
+  
+// Basic spam protection - diagnostic
+if (clean(data.website, 200)) {
+  console.warn("Quote request blocked: honeypot field was populated");
+
+  return jsonResponse({
+    success: false,
+    error: "Spam protection was triggered. Please refresh the page and try again."
+  }, 400);
+}
+
 
     const fullName = clean(data.fullName, 120);
     const phone = clean(data.phone, 40);
