@@ -1,0 +1,658 @@
+
+---
+import MainLayout from "../layouts/MainLayout.astro";
+---
+
+<MainLayout>
+
+  <main class="quote-page">
+
+    <section class="quote-container">
+
+      <!-- LEFT INFORMATION PANEL -->
+
+      <aside class="quote-info">
+
+        <span class="quote-kicker">GLOBAL ROUTE LOGISTICS</span>
+
+        <h1>Get a Quote</h1>
+
+        <div class="quote-line"></div>
+
+        <p class="quote-description">
+          Tell us about your shipment and our team will provide
+          you with the best solution.
+        </p>
+
+        <div class="quote-benefits">
+
+          <div class="quote-benefit">
+            <span class="benefit-icon">✈</span>
+            <div>
+              <h3>Global Coverage</h3>
+              <p>Air, sea and land transportation solutions.</p>
+            </div>
+          </div>
+
+          <div class="quote-benefit">
+            <span class="benefit-icon">📦</span>
+            <div>
+              <h3>Customized Solutions</h3>
+              <p>Logistics services tailored to your requirements.</p>
+            </div>
+          </div>
+
+          <div class="quote-benefit">
+            <span class="benefit-icon">✓</span>
+            <div>
+              <h3>Reliable Support</h3>
+              <p>Our team is ready to assist with your request.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="quote-contact">
+
+          <h3>Contact Information</h3>
+
+          <p>☎ +962 7 9561 3369</p>
+          <p>✉ info@globalroute.jo</p>
+          <p>⌖ Amman, Jordan</p>
+
+        </div>
+
+      </aside>
+
+
+      <!-- RIGHT FORM PANEL -->
+
+      <section class="quote-form-panel">
+
+        <div class="form-heading">
+          <span>START YOUR SHIPMENT</span>
+          <h2>Tell Us About Your Shipment</h2>
+          <p>Complete the form below to request your quotation.</p>
+        </div>
+
+        <form id="quoteForm">
+
+<!-- SPAM PROTECTION - HONEYPOT -->
+<div class="quote-honeypot" aria-hidden="true">
+  <label for="companyWebsite">Leave this field empty</label>
+  <input
+    type="text"
+    id="companyWebsite"
+    name="website"
+    tabindex="-1"
+    autocomplete="off"
+  />
+</div>
+
+          <div class="form-grid">
+
+            <!-- FULL NAME -->
+
+            <div class="form-field">
+              <label for="fullName">Full Name *</label>
+
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+
+            <!-- PHONE -->
+
+            <div class="form-field">
+              <label for="phone">Phone Number *</label>
+
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="+962 7XXXXXXXX"
+                autocomplete="tel"
+                required
+              />
+            </div>
+
+
+            <!-- SERVICE TYPE -->
+
+            <div class="form-field full-width">
+              <label for="serviceType">Required Service *</label>
+
+              <select
+                id="serviceType"
+                name="serviceType"
+                required
+              >
+
+                <option value="" disabled selected>
+                  Select a service
+                </option>
+
+                <option value="Air Freight">
+                  Air Freight
+                </option>
+
+                <option value="Sea Freight">
+                  Sea Freight
+                </option>
+
+                <option value="Land Transportation">
+                  Land Transportation
+                </option>
+
+                <option value="Customs Clearance Brokerage">
+                  Customs Clearance Brokerage
+                </option>
+
+                <option value="Packing & Removals">
+                  Packing & Removals
+                </option>
+
+                <option value="Warehousing & Distribution">
+                  Warehousing & Distribution
+                </option>
+
+              </select>
+            </div>
+
+
+            <!-- ORIGIN -->
+
+            <div class="form-field">
+              <label for="origin">From (Origin) *</label>
+
+              <input
+                type="text"
+                id="origin"
+                name="origin"
+                placeholder="e.g. Jordan"
+                required
+              />
+            </div>
+
+
+            <!-- DESTINATION -->
+
+            <div class="form-field">
+              <label for="destination">To (Destination) *</label>
+
+              <input
+                type="text"
+                id="destination"
+                name="destination"
+                placeholder="e.g. China"
+                required
+              />
+            </div>
+
+
+            <!-- MESSAGE -->
+
+            <div class="form-field full-width">
+              <label for="message">
+                Additional Message
+                <span class="optional">(Optional)</span>
+              </label>
+
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Tell us more about your shipment or special requirements..."
+              ></textarea>
+            </div>
+
+          </div>
+
+
+          <!-- SUBMIT -->
+
+          <button type="submit" class="quote-submit">
+            Submit Quote Request
+            <span>→</span>
+          </button>
+
+          <p
+            id="quoteStatus"
+            class="quote-status"
+            aria-live="polite"
+          ></p>
+
+          <p class="form-note">
+            * Required fields
+          </p>
+
+        </form>
+
+      </section>
+
+    </section>
+
+  </main>
+
+
+  <!-- EMAIL SUBMISSION -->
+
+  
+<!-- EMAIL SUBMISSION -->
+
+<script>
+
+const quoteForm = document.getElementById("quoteForm");
+
+quoteForm?.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  if (!quoteForm.reportValidity()) return;
+
+  const submitButton = quoteForm.querySelector(
+    'button[type="submit"]'
+  );
+
+  const status = document.getElementById("quoteStatus");
+
+  const formData = new FormData(quoteForm);
+
+  const payload = Object.fromEntries(formData.entries());
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Sending Request...";
+
+  status.className = "quote-status";
+  status.textContent = "Submitting your quotation request...";
+
+  try {
+
+    const response = await fetch("/api/quote", {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify(payload)
+
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.error || "Unable to submit your request."
+      );
+    }
+
+    status.classList.add("success");
+
+    status.textContent =
+      "Thank you! Your quotation request has been received successfully. Our team will contact you.";
+
+    quoteForm.reset();
+
+  } catch (error) {
+
+    status.classList.add("error");
+
+    status.textContent =
+      error.message ||
+      "Something went wrong. Please try again.";
+
+  } finally {
+
+    submitButton.disabled = false;
+
+    submitButton.innerHTML =
+      'Submit Quote Request <span>→</span>';
+
+  }
+
+});
+
+</script>
+
+
+
+  <!-- PAGE CSS -->
+
+  <style>
+
+    .quote-page {
+      min-height: 85vh;
+      padding: 60px 25px;
+
+      background:
+        radial-gradient(circle at top left, #e0f2fe, transparent 45%),
+        linear-gradient(135deg, #f1f7fc, #e8eef7);
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quote-container {
+      width: 100%;
+      max-width: 1180px;
+
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+
+      background: white;
+      border-radius: 22px;
+      overflow: hidden;
+
+      box-shadow: 0 25px 70px rgba(5, 35, 70, .16);
+    }
+
+    /* LEFT PANEL */
+
+    .quote-info {
+      padding: 50px 38px;
+      color: white;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(5, 35, 70, .97),
+          rgba(8, 83, 145, .94)
+        ),
+        url("/images/sea.jpg") center/cover;
+
+      display: flex;
+      flex-direction: column;
+    }
+
+    .quote-kicker {
+      color: #7dd3fc;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .quote-info h1 {
+      font-size: 40px;
+      margin: 20px 0 12px;
+      color: white;
+    }
+
+    .quote-line {
+      width: 65px;
+      height: 4px;
+      border-radius: 5px;
+      background: #38bdf8;
+      margin-bottom: 22px;
+    }
+
+    .quote-description {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #dbeafe;
+    }
+
+    .quote-benefits {
+      display: grid;
+      gap: 25px;
+      margin-top: 35px;
+    }
+
+    .quote-benefit {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .benefit-icon {
+      width: 45px;
+      height: 45px;
+      flex-shrink: 0;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 12px;
+      background: rgba(56, 189, 248, .16);
+      border: 1px solid rgba(125, 211, 252, .35);
+
+      color: #7dd3fc;
+      font-size: 21px;
+    }
+
+    .quote-benefit h3 {
+      font-size: 15px;
+      margin: 0 0 5px;
+      color: white;
+    }
+
+    .quote-benefit p {
+      font-size: 12px;
+      color: #cbdcf0;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .quote-contact {
+      margin-top: auto;
+      padding-top: 35px;
+    }
+
+    .quote-contact h3 {
+      font-size: 16px;
+      margin-bottom: 15px;
+      color: #7dd3fc;
+    }
+
+    .quote-contact p {
+      font-size: 13px;
+      color: #e0f2fe;
+      margin: 10px 0;
+    }
+
+    /* RIGHT PANEL */
+
+    .quote-form-panel {
+      padding: 45px;
+    }
+
+    .form-heading {
+      margin-bottom: 30px;
+    }
+
+    .form-heading span {
+      font-size: 11px;
+      color: #0284c7;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .form-heading h2 {
+      font-size: 26px;
+      color: #102f50;
+      margin: 10px 0;
+    }
+
+    .form-heading p {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px 18px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #193b5d;
+    }
+
+    .optional {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      box-sizing: border-box;
+
+      padding: 13px 15px;
+
+      border: 1px solid #d8e2ed;
+      border-radius: 9px;
+
+      background: #f8fafc;
+      color: #193b5d;
+
+      font-size: 14px;
+      font-family: inherit;
+
+      outline: none;
+      transition: .25s;
+    }
+
+    .form-field input,
+    .form-field select {
+      height: 48px;
+    }
+
+    .form-field textarea {
+      resize: vertical;
+      min-height: 115px;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, .10);
+      background: white;
+    }
+
+    /* BUTTON */
+
+    .quote-submit {
+      margin-top: 25px;
+      width: 100%;
+      height: 52px;
+
+      border: none;
+      border-radius: 10px;
+
+      color: white;
+      background: linear-gradient(110deg, #0369a1, #0284c7);
+
+      font-size: 15px;
+      font-weight: 700;
+
+      cursor: pointer;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+
+      transition: .3s;
+    }
+
+    .quote-submit:hover {
+      background: linear-gradient(110deg, #075985, #0369a1);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(2, 132, 199, .22);
+    }
+
+    .quote-submit span {
+      font-size: 21px;
+    }
+
+    .quote-status {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #0369a1;
+      margin-top: 12px;
+    }
+
+    .form-note {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 12px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+
+      .quote-container {
+        grid-template-columns: 1fr;
+      }
+
+      .quote-info {
+        padding: 40px 30px;
+      }
+
+      .quote-contact {
+        margin-top: 25px;
+      }
+
+      .quote-form-panel {
+        padding: 40px 30px;
+      }
+
+    }
+
+    @media (max-width: 550px) {
+
+      .quote-page {
+        padding: 30px 14px;
+      }
+
+      .quote-info h1 {
+        font-size: 34px;
+      }
+
+      .quote-form-panel {
+        padding: 30px 20px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .full-width {
+        grid-column: auto;
+      }
+
+      .form-heading h2 {
+        font-size: 23px;
+      }
+
+    }
+
+  </style>
+
+</MainLayout>

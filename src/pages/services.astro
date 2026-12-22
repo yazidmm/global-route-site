@@ -1,35 +1,652 @@
+
 ---
 import MainLayout from "../layouts/MainLayout.astro";
 ---
 
 <MainLayout>
 
-<section class="hero small">
+<section class="hero small services-hero">
   <h1>Our Services</h1>
-  <p>Comprehensive logistics solutions</p>
+  <p>
+    Integrated logistics solutions designed to meet all your transportation and supply chain needs.
+  </p>
 </section>
 
 <section class="image-services">
 
   <div class="image-grid">
 
-    <div class="image-card">
-      <img src="/images/air.jpg" />
-      <div class="overlay"><h3>Air Freight</h3></div>
+    <!-- AIR FREIGHT CARD -->
+    <div class="image-card" onclick="openModal('airModal')">
+
+      <img src="/images/air.jpg" alt="Air Freight" />
+
+      <div class="overlay">
+        <h3>Air Freight</h3>
+        <span class="view-service">Click to View Details</span>
+      </div>
+
     </div>
 
-    <div class="image-card">
-      <img src="/images/sea.jpg" />
-      <div class="overlay"><h3>Sea Freight</h3></div>
+    <!-- SEA FREIGHT CARD -->
+    <div class="image-card" onclick="openModal('seaModal')">
+
+      <img src="/images/sea.jpg" alt="Sea Freight" />
+
+      <div class="overlay">
+        <h3>Sea Freight</h3>
+        <span class="view-service">Click to View Details</span>
+      </div>
+
     </div>
 
-    <div class="image-card">
-      <img src="/images/land.jpg" />
-      <div class="overlay"><h3>Land Transport</h3></div>
+    <!-- LAND TRANSPORTATION CARD -->
+
+<div class="image-card" onclick="openModal('landModal')">
+
+  <img src="/images/land.jpg" alt="Land Transportation" />
+
+  <div class="overlay">
+    <h3>Land Transport</h3>
+    <span class="view-service">Click to View Details</span>
+  </div>
+
+</div>
+
+<!-- CUSTOMS CLEARANCE BROKERAGE CARD -->
+<div class="image-card" onclick="openModal('customsModal')">
+  <img src="/images/customs.jpg" alt="Customs Clearance Brokerage" />
+  <div class="overlay">
+    <h3>Customs Clearance Brokerage</h3>
+    <span class="view-service">Click to View Details</span>
+  </div>
+</div>
+
+<!-- PACKING & REMOVALS CARD -->
+<div class="image-card" onclick="openModal('packingModal')">
+  <img src="/images/packing.jpg" alt="Packing and Removals" />
+  <div class="overlay">
+    <h3>Packing &amp; Removals</h3>
+    <span class="view-service">Click to View Details</span>
+  </div>
+</div>
+
+<!-- WAREHOUSING & DISTRIBUTION CARD -->
+<div class="image-card" onclick="openModal('warehouseModal')">
+  <img src="/images/warehouse.jpg" alt="Warehousing and Distribution" />
+  <div class="overlay">
+    <h3>Warehousing &amp; Distribution</h3>
+    <span class="view-service">Click to View Details</span>
+  </div>
+</div>
+
+
+</section>
+
+
+<!-- ================= AIR FREIGHT MODAL ================= -->
+
+<div id="airModal" class="modal">
+
+  <div class="modal-content">
+
+    <span class="close-modal" onclick="closeModal('airModal')">
+      &times;
+    </span>
+
+    <div class="modal-body">
+
+      <div class="modal-left">
+
+        <div class="plane">✈</div>
+
+        <img src="/images/air.jpg" alt="Air Freight">
+
+      </div>
+
+      <div class="modal-right">
+
+        <h2>Air Freight</h2>
+
+        <div class="service-tag">
+          Global Air Logistics Solutions
+        </div>
+
+        <div class="service-stats">
+          <span>✈ Worldwide Coverage</span>
+          <span>⏱ Fast Transit</span>
+          <span>✓ Secure Handling</span>
+        </div>
+
+        <p>
+          Fast, reliable global air freight solutions
+          connecting Jordan to worldwide destinations.
+        </p>
+
+        <h3>Air Freight Exports</h3>
+
+        <ul>
+          <li>Airport-to-Airport Global Services</li>
+          <li>Door-to-Airport & Door-to-Door Solutions</li>
+          <li>Perishable & Temperature-Sensitive Cargo</li>
+          <li>Pharmaceutical & Medical Shipments</li>
+          <li>Live Animal (AVI) Handling</li>
+          <li>Consolidation & Air Charter Services</li>
+        </ul>
+
+        <h3>Air Freight Imports</h3>
+
+        <ul>
+          <li>Global Air Import Services to Jordan & Worldwide Destinations</li>
+          <li>Direct to Consignee Delivery</li>
+          <li>Airport-to-Airport & Door Services</li>
+          <li>Perishables, Foodstuff & Pharmaceuticals Handling</li>
+          <li>Consolidation Services</li>
+          <li>Air Charter Solutions</li>
+        </ul>
+
+      </div>
+
     </div>
 
   </div>
 
-</section>
+</div>
+
+<!-- ================= END AIR FREIGHT ================= -->
+
+
+
+<!-- ================= SEA FREIGHT MODAL ================= -->
+
+<div id="seaModal" class="modal">
+
+  <div class="modal-content">
+
+    <span class="close-modal" onclick="closeModal('seaModal')">
+      &times;
+    </span>
+
+    <div class="modal-body">
+
+      <!-- LEFT SIDE -->
+      <div class="modal-left">
+
+        <!-- SHIP ICON -->
+        <div class="sea-ship">
+          <svg viewBox="0 0 120 100"
+               xmlns="http://www.w3.org/2000/svg"
+               width="75"
+               height="75">
+
+            <!-- Containers -->
+            <rect x="20" y="30" width="25" height="25"
+                  rx="2" fill="#38bdf8"/>
+
+            <rect x="47" y="30" width="25" height="25"
+                  rx="2" fill="#fbbf24"/>
+
+            <rect x="74" y="30" width="23" height="25"
+                  rx="2" fill="#60a5fa"/>
+
+            <!-- Ship Bridge -->
+            <path d="M77 12 H98 V28 H77 Z"
+                  fill="#e0f2fe"/>
+
+            <rect x="83" y="17" width="5" height="5"
+                  fill="#075985"/>
+
+            <rect x="90" y="17" width="5" height="5"
+                  fill="#075985"/>
+
+            <path d="M88 12 V5"
+                  stroke="#e0f2fe"
+                  stroke-width="3"/>
+
+            <!-- Ship Hull -->
+            <path d="M10 57 H110 L98 78
+                     Q94 85 82 85 H35
+                     Q24 85 20 77 Z"
+                  fill="#0284c7"
+                  stroke="#bae6fd"
+                  stroke-width="2"/>
+
+            <path d="M20 68 H102"
+                  stroke="#bae6fd"
+                  stroke-width="2"/>
+
+            <!-- Ocean Waves -->
+            <path d="M8 93 Q22 85 36 93
+                     T64 93 T92 93 T116 93"
+                  fill="none"
+                  stroke="#38bdf8"
+                  stroke-width="3"
+                  stroke-linecap="round"/>
+
+          </svg>
+        </div>
+
+        <!-- SEA FREIGHT IMAGE -->
+        <img src="/images/sea.jpg" alt="Sea Freight">
+
+      </div>
+
+
+      <!-- RIGHT SIDE -->
+      <div class="modal-right">
+
+        <h2>Sea Freight</h2>
+
+        <div class="service-tag">
+          Global Ocean Freight Solutions
+        </div>
+
+        <div class="service-stats">
+
+          <span>🌍 Global Port Network</span>
+
+          <span>🚢 FCL & LCL Solutions</span>
+
+          <span>✓ Reliable Cargo Handling</span>
+
+        </div>
+
+        <p>
+          We provide comprehensive ocean freight solutions
+          connecting Jordan with major international ports.
+          From full container shipments to consolidated cargo,
+          our team delivers flexible, secure and cost-effective
+          shipping services tailored to your business needs.
+        </p>
+
+
+        <!-- SEA FREIGHT EXPORTS -->
+        <h3>Sea Freight Exports</h3>
+
+        <ul>
+
+          <li>International Ocean Freight Export Services</li>
+
+          <li>Full Container Load (FCL)</li>
+
+          <li>Less Than Container Load (LCL)</li>
+
+          <li>Dry & Refrigerated Container Solutions</li>
+
+          <li>Conventional Load (Breakbulk) Services</li>
+
+          <li>Special Equipment & Open Top Containers</li>
+
+          <li>Project Cargo & Heavy Cargo Handling</li>
+
+          <li>Port-to-Port & Door-to-Port Services</li>
+
+          <li>Door-to-Door Delivery Solutions</li>
+
+        </ul>
+
+
+        <!-- SEA FREIGHT IMPORTS -->
+        <h3>Sea Freight Imports</h3>
+
+        <ul>
+
+          <li>Global Sea Freight Import Services to Jordan</li>
+
+          <li>Full Container Load (FCL) & LCL Shipments</li>
+
+          <li>Container Booking & Coordination</li>
+
+          <li>Dry & Refrigerated Cargo Handling</li>
+
+          <li>Breakbulk & Project Cargo Handling</li>
+
+          <li>Shipping Documentation Support</li>
+
+          <li>Customs Clearance Coordination</li>
+
+          <li>Full Shipment Tracking System</li>
+
+          <li>Final Delivery Arrangements</li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ================= END SEA FREIGHT ================= -->
+
+
+<!-- ================= LAND TRANSPORTATION MODAL ================= -->
+
+<div id="landModal" class="modal">
+
+  <div class="modal-content">
+
+    <span class="close-modal" onclick="closeModal('landModal')">
+      &times;
+    </span>
+
+    <div class="modal-body">
+
+      <!-- LEFT SIDE -->
+      <div class="modal-left">
+
+        <!-- TRUCK ICON -->
+        <div class="land-truck">
+
+          <svg viewBox="0 0 120 100"
+               xmlns="http://www.w3.org/2000/svg"
+               width="75"
+               height="75">
+
+            <!-- Cargo Container -->
+            <rect x="8" y="23" width="63" height="39"
+                  rx="3" fill="#38bdf8"/>
+
+            <!-- Container Details -->
+            <path d="M20 25 V60 M32 25 V60 M44 25 V60 M56 25 V60"
+                  stroke="#075985"
+                  stroke-width="2"
+                  opacity=".7"/>
+
+            <!-- Truck Cabin -->
+            <path d="M71 37 H91 L108 53 V62 H71 Z"
+                  fill="#fbbf24"/>
+
+            <!-- Cabin Window -->
+            <path d="M77 41 H89 L100 53 H77 Z"
+                  fill="#e0f2fe"/>
+
+            <!-- Chassis -->
+            <rect x="8" y="62" width="100" height="7"
+                  rx="2" fill="#e2e8f0"/>
+
+            <!-- Wheels -->
+            <circle cx="30" cy="73" r="11"
+                    fill="#0f172a"
+                    stroke="#94a3b8"
+                    stroke-width="3"/>
+
+            <circle cx="88" cy="73" r="11"
+                    fill="#0f172a"
+                    stroke="#94a3b8"
+                    stroke-width="3"/>
+
+            <!-- Wheel Centers -->
+            <circle cx="30" cy="73" r="4" fill="#cbd5e1"/>
+            <circle cx="88" cy="73" r="4" fill="#cbd5e1"/>
+
+            <!-- Road -->
+            <path d="M8 91 H112"
+                  stroke="#38bdf8"
+                  stroke-width="3"
+                  stroke-linecap="round"/>
+
+          </svg>
+
+        </div>
+
+        <!-- LAND TRANSPORT IMAGE -->
+        <img src="/images/land.jpg" alt="Land Transportation">
+
+      </div>
+
+
+      <!-- RIGHT SIDE -->
+      <div class="modal-right">
+
+        <h2>Land Transportation</h2>
+
+        <div class="service-tag">
+          Regional & International Road Logistics
+        </div>
+
+        <div class="service-stats">
+
+          <span>🚛 Regional Coverage</span>
+
+          <span>📦 FTL & LTL Solutions</span>
+
+          <span>✓ Reliable Cargo Handling</span>
+
+        </div>
+
+        <p>
+          We provide reliable and flexible land transportation
+          solutions for domestic and international cargo movements.
+          From full truck loads to consolidated shipments, our
+          transportation services are designed to ensure efficient
+          cargo delivery, secure handling and dependable shipment
+          coordination across different destinations.
+        </p>
+
+
+        <!-- ROAD TRANSPORTATION SERVICES -->
+        <h3>Road Transportation Services</h3>
+
+        <ul>
+
+          <li>Full Truck Load (FTL)</li>
+
+          <li>Less Than Truck Load (LTL)</li>
+
+          <li>Container Transportation</li>
+
+          <li>Bulk Cargo Transportation</li>
+
+          <li>Refrigerated Trucking Services</li>
+
+          <li>Domestic & International Road Transportation</li>
+
+          <li>Cross-Border Transportation</li>
+
+        </ul>
+
+
+        <!-- SPECIALIZED TRANSPORTATION -->
+        <h3>Specialized Transportation Solutions</h3>
+
+        <ul>
+
+          <li>Low Bed Transportation</li>
+
+          <li>Specialized Transport Equipment</li>
+
+          <li>Heavy Equipment Transportation</li>
+
+          <li>Special Cargo Handling & Coordination</li>
+
+        </ul>
+
+
+        <!-- LOGISTICS & SUPPORT -->
+        <h3>Logistics & Support Services</h3>
+
+        <ul>
+
+          <li>GPS Tracking & Shipment Monitoring</li>
+
+          <li>Cross-Border Documentation</li>
+
+          <li>Customs Clearance Coordination</li>
+
+          <li>Shipment Coordination & Delivery Monitoring</li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ================= END LAND TRANSPORTATION ================= -->
+
+<!-- ================= CUSTOMS CLEARANCE BROKERAGE MODAL ================= -->
+<div id="customsModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeModal('customsModal')">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <div class="service-symbol">🛃</div>
+        <img src="/images/customs.jpg" alt="Customs Clearance Brokerage">
+      </div>
+      <div class="modal-right">
+        <h2>Customs Clearance Brokerage</h2>
+        <div class="service-tag">Customs &amp; Trade Compliance Solutions</div>
+        <div class="service-stats">
+          <span>🇯🇴 Jordan Customs Coverage</span>
+          <span>✈ Air, Sea &amp; Land</span>
+          <span>✓ Documentation Support</span>
+        </div>
+        <p>
+          We provide customs clearance brokerage services covering major
+          customs terminals in Jordan, supporting import and export shipments
+          across air, sea and land. Our services include temporary admission,
+          free zones and industrial areas clearance, transit procedures and
+          documentation and compliance handling.
+        </p>
+        <h3>Customs Clearance Services</h3>
+        <ul>
+          <li>Major Customs Terminals Coverage in Jordan</li>
+          <li>Import &amp; Export Clearance (Air, Sea, Land)</li>
+          <li>Temporary Admission Procedures</li>
+          <li>Free Zones &amp; Industrial Areas Clearance</li>
+          <li>Transit Clearance Services</li>
+          <li>Full Documentation &amp; Compliance Handling</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ================= END CUSTOMS CLEARANCE BROKERAGE ================= -->
+
+
+<!-- ================= PACKING & REMOVALS MODAL ================= -->
+<div id="packingModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeModal('packingModal')">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <div class="service-symbol">📦</div>
+        <img src="/images/packing.jpg" alt="Packing and Removals">
+      </div>
+      <div class="modal-right">
+        <h2>Packing &amp; Removals</h2>
+        <div class="service-tag">Professional Packing &amp; Relocation Services</div>
+        <div class="service-stats">
+          <span>📦 Professional Packing Teams</span>
+          <span>🏠 Home &amp; Office Relocation</span>
+          <span>✓ Door-to-Door Solutions</span>
+        </div>
+        <p>
+          We provide professional packing and removals services for house
+          and office relocations, following international packing standards.
+          Our offering includes door-to-door moving solutions, domestic
+          storage facilities, all-risk insurance and free estimates.
+        </p>
+        <h3>Packing &amp; Removals Services</h3>
+        <ul>
+          <li>Professional Packing Teams</li>
+          <li>International Packing Standards</li>
+          <li>House &amp; Office Relocation Services</li>
+          <li>Door-to-Door Moving Solutions</li>
+          <li>Domestic Storage Facilities</li>
+          <li>All Risk Insurance &amp; Free Estimates</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ================= END PACKING & REMOVALS ================= -->
+
+
+<!-- ================= WAREHOUSING & DISTRIBUTION MODAL ================= -->
+<div id="warehouseModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeModal('warehouseModal')">&times;</span>
+    <div class="modal-body">
+      <div class="modal-left">
+        <div class="service-symbol">🏬</div>
+        <img src="/images/warehouse.jpg" alt="Warehousing and Distribution">
+      </div>
+      <div class="modal-right">
+        <h2>Warehousing &amp; Distribution</h2>
+        <div class="service-tag">Storage, Inventory &amp; Distribution Solutions</div>
+        <div class="service-stats">
+          <span>🏬 Duty-Paid &amp; Free-Zone Storage</span>
+          <span>📋 Inventory Management</span>
+          <span>✓ Distribution Across Jordan</span>
+        </div>
+        <p>
+          We provide warehousing and distribution services covering
+          duty-paid and free-zone storage, inventory and stock management,
+          barcoding and labeling, repackaging and load building, pick-and-pack
+          operations and distribution across Jordan.
+        </p>
+        <h3>Warehousing &amp; Distribution Services</h3>
+        <ul>
+          <li>Duty Paid &amp; Free Zone Warehousing</li>
+          <li>Inventory &amp; Stock Management</li>
+          <li>Barcoding &amp; Labeling Systems</li>
+          <li>Re-Packaging &amp; Load Building</li>
+          <li>Pick &amp; Pack Operations</li>
+          <li>Distribution Across Jordan</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ================= END WAREHOUSING & DISTRIBUTION ================= -->
+
+
+
+<!-- ================= MODAL JAVASCRIPT ================= -->
+
+<script is:inline>
+
+window.openModal = function(id) {
+
+  const modal = document.getElementById(id);
+
+  if (modal) {
+    modal.style.display = "flex";
+  } else {
+    console.error("Modal not found:", id);
+  }
+
+};
+
+window.closeModal = function(id) {
+
+  const modal = document.getElementById(id);
+
+  if (modal) {
+    modal.style.display = "none";
+  }
+
+};
+
+window.addEventListener("click", function(e) {
+
+  document.querySelectorAll(".modal").forEach(modal => {
+
+    if (e.target === modal) {
+      modal.style.display = "none";
+    }
+
+  });
+
+});
+
+</script>
 
 </MainLayout>
