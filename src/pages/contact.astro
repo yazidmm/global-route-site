@@ -19,13 +19,20 @@ import MainLayout from "../layouts/MainLayout.astro";
     <div class="contact-form">
       <h2>Send Message</h2>
 
-      <form>
-        <input type="text" placeholder="Your Name" required />
-        <input type="email" placeholder="Your Email" required />
-        <textarea placeholder="Your Message" required></textarea>
+     <form action="https://formspree.io/f/xyklpozq" method="POST">
 
-        <button type="submit" class="btn-primary">Send Message</button>
-      </form>
+  <input type="text" name="name" placeholder="Your Name" required />
+
+  <input type="email" name="email" placeholder="Your Email" required />
+
+  <textarea name="message" placeholder="Your Message" required></textarea>
+
+  <!-- IMPORTANT: redirect to your page -->
+  <input type="hidden" name="_redirect" value="https://globalroute.jo/thank-you" />
+
+  <button type="submit" class="btn-primary">Send Message</button>
+
+</form>
     </div>
 
     <!-- INFO -->
@@ -39,7 +46,7 @@ import MainLayout from "../layouts/MainLayout.astro";
 
       <p>
         <i class="fas fa-phone"></i>
-        <a href="tel:+962791234567">+962 79 123 4567</a>
+        <a href="tel:+962795613369">+962  79 5613369</a>
       </p>
 
       <p>
@@ -47,7 +54,7 @@ import MainLayout from "../layouts/MainLayout.astro";
         <a href="mailto:info@globalroute.jo">info@globalroute.jo</a>
       </p>
 
-      <a href="https://wa.me/962791234567" target="_blank" class="whatsapp-btn">
+      <a href="https://wa.me/962795613369" target="_blank" class="whatsapp-btn">
         <i class="fab fa-whatsapp"></i> Chat on WhatsApp
       </a>
     </div>

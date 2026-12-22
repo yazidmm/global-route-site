@@ -9,39 +9,80 @@ import MainLayout from "../layouts/MainLayout.astro";
   <div class="hero-content">
     <h1>Delivering Reliability, Speed, and Trust</h1>
     <p>Global Logistics Solutions Across Air, Sea, and Land</p>
-    <a href="/contact" class="btn-primary">Get a Quote</a>
+    <a href="/get-quote" class="btn-primary">Get a Quote</a>
   </div>
 </section>
 
 <!-- SERVICES WITH IMAGES -->
-<section class="image-services">
 
-  <div class="image-grid">
+<!-- ================= HOMEPAGE SERVICES ================= -->
 
-    <div class="image-card">
+<section class="home-services">
+
+  <div class="home-services-heading">
+    <h2>Our Services</h2>
+    <p>
+      Integrated logistics solutions designed to meet all your
+      transportation and supply chain needs.
+    </p>
+  </div>
+
+  <div class="home-services-grid">
+
+    <a href="/services" class="home-service-card">
       <img src="/images/air.jpg" alt="Air Freight" />
-      <div class="overlay">
+      <div class="home-service-overlay">
         <h3>Air Freight</h3>
       </div>
-    </div>
+    </a>
 
-    <div class="image-card">
+    <a href="/services" class="home-service-card">
       <img src="/images/sea.jpg" alt="Sea Freight" />
-      <div class="overlay">
+      <div class="home-service-overlay">
         <h3>Sea Freight</h3>
       </div>
-    </div>
+    </a>
 
-    <div class="image-card">
-      <img src="/images/land.jpg" alt="Land Transport" />
-      <div class="overlay">
-        <h3>Land Transport</h3>
+    <a href="/services" class="home-service-card">
+      <img src="/images/land.jpg" alt="Land Transportation" />
+      <div class="home-service-overlay">
+        <h3>Land Transportation</h3>
       </div>
-    </div>
+    </a>
+
+    <a href="/services" class="home-service-card">
+      <img src="/images/customs.jpg" alt="Customs Clearance Brokerage" />
+      <div class="home-service-overlay">
+        <h3>Customs Clearance Brokerage</h3>
+      </div>
+    </a>
+
+    <a href="/services" class="home-service-card">
+      <img src="/images/packing.jpg" alt="Packing and Removals" />
+      <div class="home-service-overlay">
+        <h3>Packing & Removals</h3>
+      </div>
+    </a>
+
+    <a href="/services" class="home-service-card">
+      <img src="/images/warehouse.jpg" alt="Warehousing and Distribution" />
+      <div class="home-service-overlay">
+        <h3>Warehousing & Distribution</h3>
+      </div>
+    </a>
 
   </div>
 
+  <div class="home-services-footer">
+    <a href="/services" class="all-services-btn">
+      Explore All Services →
+    </a>
+  </div>
+
 </section>
+
+<!-- ================= END HOMEPAGE SERVICES ================= -->
+
 
 <!-- CTA -->
 <section class="cta">
@@ -49,5 +90,200 @@ import MainLayout from "../layouts/MainLayout.astro";
   <p>Contact us today for reliable logistics solutions.</p>
   <a href="/contact" class="btn-primary">Contact Us</a>
 </section>
+
+<style is:global>
+
+/* =====================================
+   HOMEPAGE SERVICES - PROFESSIONAL DESIGN
+===================================== */
+
+.home-services {
+  display: block !important;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 55px 24px 65px;
+  background: #f3f6fa;
+}
+
+.home-services-heading {
+  text-align: center;
+  max-width: 850px;
+  margin: 0 auto 38px;
+}
+
+.home-services-heading h2 {
+  color: #102f50;
+  font-size: 36px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.home-services-heading p {
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* THREE-COLUMN GRID */
+
+.home-services-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+
+  width: 100% !important;
+  max-width: 1450px !important;
+
+  margin: 0 auto !important;
+  gap: 24px;
+}
+
+/* SERVICE CARDS */
+
+.home-services-grid .home-service-card {
+  display: block !important;
+  position: relative;
+
+  width: 100% !important;
+  height: 285px !important;
+  min-width: 0;
+
+  overflow: hidden;
+  border-radius: 17px;
+
+  text-decoration: none !important;
+  background: #092b4b;
+
+  box-shadow: 0 8px 25px rgba(9, 35, 65, .13);
+
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.home-services-grid .home-service-card img {
+  display: block !important;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  object-fit: cover !important;
+  object-position: center;
+
+  transition: transform .6s ease;
+}
+
+.home-services-grid .home-service-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 16px 35px rgba(9, 35, 65, .22);
+}
+
+.home-services-grid .home-service-card:hover img {
+  transform: scale(1.07);
+}
+
+/* DARK GRADIENT OVERLAY */
+
+.home-services-grid .home-service-overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex !important;
+  align-items: flex-end;
+  justify-content: center;
+
+  padding: 25px 18px;
+
+  background: linear-gradient(
+    to top,
+    rgba(3, 20, 43, .96) 0%,
+    rgba(3, 20, 43, .45) 40%,
+    transparent 100%
+  );
+}
+
+.home-services-grid .home-service-overlay h3 {
+  width: 100%;
+  color: white !important;
+
+  font-size: 22px;
+  line-height: 1.35;
+  font-weight: 700;
+
+  text-align: center;
+  margin: 0;
+}
+
+/* EXPLORE ALL SERVICES */
+
+.home-services-footer {
+  text-align: center;
+  margin-top: 38px;
+}
+
+.home-services-footer .all-services-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 14px 32px;
+  border-radius: 30px;
+
+  color: white !important;
+  background: linear-gradient(110deg, #075985, #0284c7);
+
+  text-decoration: none !important;
+  font-size: 15px;
+  font-weight: 600;
+
+  transition: .3s ease;
+}
+
+.home-services-footer .all-services-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(2, 132, 199, .25);
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+  .home-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .home-services-grid .home-service-card {
+    height: 260px !important;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .home-services {
+    padding: 38px 16px 45px;
+  }
+
+  .home-services-heading h2 {
+    font-size: 29px;
+  }
+
+  .home-services-heading p {
+    font-size: 14px;
+  }
+
+  .home-services-grid {
+    grid-template-columns: 1fr !important;
+    gap: 18px;
+  }
+
+  .home-services-grid .home-service-card {
+    height: 245px !important;
+  }
+
+  .home-services-grid .home-service-overlay h3 {
+    font-size: 20px;
+  }
+}
+
+</style>
+
 
 </MainLayout>
